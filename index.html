@@ -1,260 +1,66 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="bn">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- HERE IS THE "google font" LINK -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap"
-    rel="stylesheet">
-
-    <link rel="shortcut icon" href="/Image/Government_Seal_of_Bangladesh.svg" type="image/x-icon">
-
-  <!-- HERE IS THE "bangla font" LINK -->
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-
-  <!-- HERE IS THE "box-icon" CDN LINK  -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-  <!-- HERE IS THE "Favicon" CDN LINK -->
-  <link rel="icon" type="image/png" href="/Image/Government_Seal_of_Bangladesh.svg">
-
-  <!-- HERE IS THE CUSTOM css LINK -->
-  <link rel="stylesheet" href="style.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>সরকারি নিয়োগ বিজ্ঞপ্তি</title>
+  <meta name="description" content="আজকের ও আসন্ন ডেডলাইনসহ সরকারি চাকরির বিজ্ঞপ্তি।">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
-
-  <!-- -------------------------------------
-         NAVIGATION SECTION DESIGN
-   ------------------------------------- -->
-  <div class="header">
-    <a href="/index1.html">
-      <div class="logo">
-        <div class="logo-name">সরকারি নিয়োগ বিজ্ঞপ্তি</div>
-      </div>
-    </a>
-
-    <div class="bx bx-menu" id="icon-menu"></div>
-
-    <nav class="navigation">
-      <a href="#" class="active">হোম</a>
-      <a href="#">ই-পেপার</a>
-      <a href="#">নোটিশ</a>
-      <a href="#">যোগাযোগ</a>
-
-      <span class="active-nav"></span>
-
+  <header><a class="logo" href="#/">সরকারি নিয়োগ বিজ্ঞপ্তি</a><button id="menu"
+      aria-label="মেনু"><span></span><span></span><span></span></button>
+    <nav>
+      <a href="#/">হোম</a>
+      <form id="navsearch" role="search"><input type="search" placeholder="প্রতিষ্ঠান খুঁজুন"
+          aria-label="প্রতিষ্ঠান খুঁজুন"><button>খুঁজুন</button></form><a href="#/login" id="acc">লগইন</a><button
+        id="theme">নাইট মোড</button>
     </nav>
-  </div>
-
-
-  <section class="home">
-
-    <div class="fb-page">
-
-      <div class="image">
-        <img src="/Image/Government_Seal_of_Bangladesh.svg" alt="Government_Seal_of_Bangladesh">
+  </header>
+  <main id="app" aria-live="polite">
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+  </main>
+  <footer>
+    <div class="news">
+      <div>
+        <h2>নতুন বিজ্ঞপ্তির খবর পান</h2>
+        <p>আপনার ইমেইল দিয়ে সাবস্ক্রাইব করুন।</p>
       </div>
-      <div class="head-text">
-
-        <h6>সরকারি নিয়োগ বিজ্ঞপ্তি</h6>
-        <p>সঠিক ও দ্রুত সরকারি চাকরির আপডেট পেতে আমাদের সাথে থাকুন।</p>
-      </div>
-
+      <form id="sub"><input type="email" name="email" required placeholder="আপনার ইমেইল"
+          aria-label="ইমেইল"><button>সাবস্ক্রাইব</button>
+        <p role="status"></p>
+      </form>
     </div>
-
-  </section>
-
-  <section>
-
-    <div class="news-topic">
-
-      <a href="#" class="topic">
-        <div class="icon">
-          <i class="fa-regular fa-calendar-days"></i>
-        </div>
-        <div class="text">
-          <p>আজকে ডেডলাইন</p>
-          <p><span>৪টি</span></p>
-        </div>
-      </a>
-
-      <a href="#" class="topic">
-        <div class="icon">
-          <i class="fa-regular fa-calendar-days"></i>
-        </div>
-        <div class="text">
-          <p>আগামীকাল ডেডলাইন</p>
-          <p><span>৪টি</span></p>
-        </div>
-      </a>
-
-      <a href="#" class="topic">
-        <div class="icon">
-          <i class="fa-regular fa-calendar-days"></i>
-        </div>
-        <div class="text">
-          <p>চলতি মাসের বিজ্ঞপ্তি</p>
-          <p><span>৪টি</span></p>
-        </div>
-      </a>
-
-      <a href="#" class="topic">
-        <div class="icon">
-          <i class="fa-solid fa-bell" style="color: #fff;"></i>
-        </div>
-        <div class="text">
-          <p style="color: #fff;">বিভিন্ন নোটিশ</p>
-        </div>
-      </a>
-
-    </div>
-
-  </section>
-
-  <section style="margin-top: -60px;">
-
-    <h2 class="headingTag">সরকারি চাকরির বিজ্ঞপ্তিসমূহ</h2>
-
-    <div class="item">
-
-      <div class="logo-section">
-        <img src="https://th.bing.com/th/id/OIP.bCjPSzQUVy_UuttagmPUIwHaHY?w=168&h=180&c=7&r=0&o=7&dpr=1.2&pid=1.7&rm=3"
-          alt="logo">
+    <div class="cols">
+      <div>
+        <h3>সরকারি নিয়োগ বিজ্ঞপ্তি</h3>
+        <p>এটি কোনো সরকারি ওয়েবসাইট নয়। আবেদনের আগে মূল বিজ্ঞপ্তি মিলিয়ে নিন।</p>
       </div>
-
-      <div class="title-section">
-        <h5 class="company-name">বাংলাদেশ ব্যাংকের নিয়োগ বিজ্ঞপ্তি ২০২৬</h5>
-        <p>পদ: <span>বিভিন্ন পদ</span> </p>
-        <p>পদ সংখ্যা: <span>৪টি ক্যাটাগরিতে ১৫ জন</span> </p>
-        <p>আবেদন শুরু:<span>March 1, 2026</span> </p>
-        <p>আবেদন শেষ: <span>April 04, 2026</span> </p>
-        <p>সর্বোচ্চ আবেদন ফি: <span>112$</span></p>
+      <div>
+        <h3>বিজ্ঞপ্তি</h3><a href="#/all">সকল নিয়োগ</a><a href="#/f/today">আজকের ডেডলাইন</a><a href="#/f/week">গত
+          সপ্তাহ</a>
       </div>
-
-      <div class="button-section">
-        <a href="#">আবেদনের লিংক</a>
-        <a href="#">বিজ্ঞপ্তি ডাউনলোড</a>
+      <div>
+        <h3>সহায়তা</h3><a href="#/page/about">আমাদের সম্পর্কে</a><a href="#/page/help">ব্যবহারবিধি</a>
       </div>
-
-      <div class="social-section">
-        <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
+      <div>
+        <h3>নীতিমালা</h3><a href="#/page/privacy">প্রাইভেসি পলিসি</a><a href="#/page/terms">শর্তাবলি</a>
       </div>
-
-    </div>
-
-    <div class="item">
-
-      <div class="logo-section">
-        <img src="https://th.bing.com/th/id/OIP.bCjPSzQUVy_UuttagmPUIwHaHY?w=168&h=180&c=7&r=0&o=7&dpr=1.2&pid=1.7&rm=3"
-          alt="logo">
-      </div>
-
-      <div class="title-section">
-        <h5 class="company-name">বাংলাদেশ ব্যাংকের নিয়োগ বিজ্ঞপ্তি ২০২৬</h5>
-        <p>পদ: <span>বিভিন্ন পদ</span> </p>
-        <p>পদ সংখ্যা: <span>৪টি ক্যাটাগরিতে ১৫ জন</span> </p>
-        <p>আবেদন শুরু:<span>March 1, 2026</span> </p>
-        <p>আবেদন শেষ: <span>April 04, 2026</span> </p>
-        <p>সর্বোচ্চ আবেদন ফি: <span>112$</span></p>
-      </div>
-
-      <div class="button-section">
-        <a href="#">আবেদনের লিংক</a>
-        <a href="#">বিজ্ঞপ্তি ডাউনলোড</a>
-      </div>
-
-      <div class="social-section">
-        <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
-      </div>
-
-    </div>
-
-    <div class="item">
-
-      <div class="logo-section">
-        <img src="https://th.bing.com/th/id/OIP.bCjPSzQUVy_UuttagmPUIwHaHY?w=168&h=180&c=7&r=0&o=7&dpr=1.2&pid=1.7&rm=3"
-          alt="logo">
-      </div>
-
-      <div class="title-section">
-        <h5 class="company-name">বাংলাদেশ ব্যাংকের নিয়োগ বিজ্ঞপ্তি ২০২৬</h5>
-        <p>পদ: <span>বিভিন্ন পদ</span> </p>
-        <p>পদ সংখ্যা: <span>৪টি ক্যাটাগরিতে ১৫ জন</span> </p>
-        <p>আবেদন শুরু:<span>March 1, 2026</span> </p>
-        <p>আবেদন শেষ: <span>April 04, 2026</span> </p>
-        <p>সর্বোচ্চ আবেদন ফি: <span>112$</span></p>
-      </div>
-
-      <div class="button-section">
-        <a href="#">আবেদনের লিংক</a>
-        <a href="#">বিজ্ঞপ্তি ডাউনলোড</a>
-      </div>
-
-      <div class="social-section">
-        <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ---------------------------------------------------------------------
-                        FOOTER SECTION for HTML
-  --------------------------------------------------------------------- -->
-
-  <section class="footer">
-    <div class="row">
-      <div class="col">
-        <a href="">
-          <h2 class="logo-name-footer">সরকারি নিয়োগ বিজ্ঞপ্তি</h2>
-        </a>
-        <p style="color: #2fe42f;">সঠিক ও দ্রুত সরকারি চাকরির আপডেট পেতে আমাদের সাথে থাকুন।</p>
-      </div>
-      <div class="col f-col">
-        <h3 class="footer-head">গুরুত্বপূর্ণ লিংকসমূহ</h3>
-        <ul>
-          <li><a href="">সাপোর্টেড ব্রাউজার</a></li>
-          <li><a href="">শর্তাবলি</a></li>
-          <li><a href="">প্রাইভেসি পলিসি</a></li>
-        </ul>
-      </div>
-      <div class="col f-col">
-        <h3 class="footer-head">শর্ট লিংকসমূহ</h3>
-        <ul>
-          <li><a href="/index.html">হোম</a></li>
-          <li><a href="">ই-পেপার </a></li>
-          <li><a href="#">নোটিশ</a></li>
-          <li><a href="#"> যোগাযোগ </a></li>
-        </ul>
-      </div>
-      <div class="col f-col-h">
-        <h3 class="footer-head">সোশ্যাল মিডিয়া লিংক </h3>
-        <div class="social-links">
-          <a href="#"><i class="fa-brands fa-square-facebook"></i></a>
-          <a href="#"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#"><i class="fa-brands fa-youtube"></i></a>
-        </div>
-        <div class="btn-box-footer">
-          <a href="" class="btn">
-            অভিযোগ জানান
-          </a>
-        </div>
+      <div class="follow">
+        <h3>সাথে থাকুন</h3>
+        <p>আমাদের Facebook পেজ ফলো করুন।</p><a id="fb" href="https://www.facebook.com/" target="_blank"
+          rel="noopener">Facebook পেজ</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p style="color: #2fe42f;">কপিরাইট ©2026 সরকারি নিয়োগ বিজ্ঞপ্তি। সর্বস্বত্ব সংরক্ষিত। ডিজাইন ও ডেভেলপ সহায়তায় <a
-          href="https://github.com/Rifaatislaam">রিফাত ইসলাম</a> </p>
-    </div>
-  </section>
-
+    <p class="copy">© ২০২৬ সরকারি নিয়োগ বিজ্ঞপ্তি</p>
+  </footer>
+  <script src="script.js"></script>
 </body>
 
 </html>
