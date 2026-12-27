@@ -337,8 +337,10 @@ function render() {
   else if (p.startsWith("/page/") && Object.hasOwn(pages, p.slice(6)))
     app.innerHTML = `<div class="panel"><h1>${pages[p.slice(6)][0]}</h1><p>${pages[p.slice(6)][1]}</p></div>`;
   else if (p === "/login" || p === "/register") account(p === "/register");
-  else if (j) detail(j);
-  else if (p === "/saved")
+  else if (j) {
+    detail(j);
+    reader(j);
+  } else if (p === "/saved")
     app.innerHTML =
       "<h2>সংরক্ষিত বিজ্ঞপ্তি</h2>" +
       grid(jobs.filter((x) => saved().includes(x.id)));
@@ -442,3 +444,43 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     r.onanimationend = () => r.remove();
   });
 }
+
+// PDF তালিকা index.html ফাইলে আছে
+const PDFS = window.PDFS || {};
+jobs.forEach((j) => (j.pdf = PDFS[j.id] || j.pdf));
+function reader(j) {
+  const info = app.querySelector("article"),
+    src = url(j.pdf),
+    drive = src.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/);
+  info.querySelector("iframe")?.remove();
+  const view = drive
+    ? `https://drive.google.com/file/d/${drive[1]}/preview`
+    : src.startsWith("pdf/")
+      ? src
+      : "";
+  const back = document.createElement("button"),
+    wrap = document.createElement("div");
+  back.className = "btn back";
+  back.textContent = "← ফিরে যান";
+  back.onclick = () =>
+    history.length > 1 ? history.back() : (location.hash = "#/");
+  wrap.className = "split";
+  wrap.innerHTML = `<aside class="panel"><h3>মূল বিজ্ঞপ্তি (PDF)</h3>${view ? `<iframe src="${view}" title="বিজ্ঞপ্তির PDF"></iframe>` : "<p>এই বিজ্ঞপ্তির PDF এখনো যোগ করা হয়নি।</p>"}${link(j.pdf, "নতুন ট্যাবে খুলুন", "primary")}</aside>`;
+  wrap.prepend(info);
+  app.replaceChildren(back, wrap);
+  // PDF টি pdf ফোল্ডারে না থাকলে index.html-এর পাশেও খোঁজা হবে
+  if (view.startsWith("pdf/") && location.protocol.startsWith("http")) {
+    const frame = wrap.querySelector("iframe"), open = wrap.querySelector("aside a");
+    const has = async (p) => (await fetch(p, { method: "HEAD" })).ok;
+    has(view).then(async (ok) => {
+      if (ok) return;
+      const root = view.slice(4);
+      if (await has(root)) frame.src = open.href = root;
+      else {
+        frame.replaceWith(`PDF পাওয়া যায়নি। "${root}" ফাইলটি pdf ফোল্ডারে রাখুন।`);
+        open.remove();
+      }
+    });
+  }
+}
+render();

@@ -104,3 +104,7 @@ header a::before,header button::before{content:none!important}
 .ripple{width:20px;height:20px;background:rgba(214,47,60,.45);animation:wave .6s forwards}
 @keyframes fade{to{opacity:0;scale:.2}}@keyframes wave{to{opacity:0;scale:5}}
 @media print{.ring,.trail,.ripple{display:none}}
+
+.back{margin:0 0 1rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}.split iframe{height:75vh}
+@media(max-width:850px){.split{grid-template-columns:1fr}}
+@media print{.split{display:block}.split aside{display:none}}
